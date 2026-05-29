@@ -1,0 +1,14 @@
+{
+  "name": "nj-mavs-cricclubs",
+  "version": "1.0.0",
+  "description": "Scripts to extract CricClubs team and player data for NJ Mavericks.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "extract:team": "node scripts/extract_cricclubs_team.mjs --club-id 21827 --team-id 377 --output data/cricclubs-team-377.json",
+    "extract:player": "node scripts/extract_cricclubs_player.js"
+  },
+  "license": "UNLICENSED"
+}

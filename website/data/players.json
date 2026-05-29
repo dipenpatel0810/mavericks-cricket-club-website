@@ -1,0 +1,280 @@
+{
+  "extractedAt": "2026-05-27T15:29:32.154Z",
+  "players": [
+    {
+      "playerId": 4898744,
+      "name": "Adit Kansara",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/e8791c24-f508-4da0-b70c-5d078dd0d157.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=4898744",
+      "stats": {
+        "matches": 42,
+        "runs": 496,
+        "wickets": 0
+      }
+    },
+    {
+      "playerId": 3320957,
+      "name": "Akhil Kumar Dundigalla",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/4a2b9d8d-1b86-49e6-bf9c-c0eda624bf75.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=3320957",
+      "stats": {
+        "matches": 2,
+        "runs": 2,
+        "wickets": 0
+      }
+    },
+    {
+      "playerId": 2233378,
+      "name": "Amit Mangroliya",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/11a17b02-8601-40e7-93a0-b059e28a8d6d.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=2233378",
+      "stats": {
+        "matches": 5,
+        "runs": 15,
+        "wickets": 6
+      }
+    },
+    {
+      "playerId": 4977415,
+      "name": "Bhavik Raithatha",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/18b0fb3c-5a74-4468-a4d4-37e0e84f19f9.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=4977415",
+      "stats": {
+        "matches": 18,
+        "runs": 134,
+        "wickets": 24
+      }
+    },
+    {
+      "playerId": 2837898,
+      "name": "Chitrang Jani",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/393d905f-5b1a-4bdc-b820-8f0a9391d135.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=2837898",
+      "stats": {
+        "matches": 46,
+        "runs": 211,
+        "wickets": 0
+      }
+    },
+    {
+      "playerId": 6736106,
+      "name": "Darshit Mangroliya",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/edbac40d-dc97-40b0-b53c-6dad831f63e9.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=6736106",
+      "stats": {
+        "matches": 2,
+        "runs": 0,
+        "wickets": 3
+      }
+    },
+    {
+      "playerId": 10270,
+      "name": "Dhruvin Patel",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/d531056c-07ac-4786-9af6-18fb08eea2b3.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=10270",
+      "stats": {
+        "matches": 19,
+        "runs": 67,
+        "wickets": 12
+      }
+    },
+    {
+      "playerId": 4557259,
+      "name": "Dipen Patel",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/dca85f38-21b7-4d10-ab4b-c17f6c6ef825.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=4557259",
+      "stats": {
+        "matches": 40,
+        "runs": 154,
+        "wickets": 38
+      }
+    },
+    {
+      "playerId": 5012051,
+      "name": "Divyesh Patel",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/52e30e3b-67fb-4701-a934-51f0e4913821.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=5012051",
+      "stats": {
+        "matches": 20,
+        "runs": 128,
+        "wickets": 19
+      }
+    },
+    {
+      "playerId": 6756989,
+      "name": "Harsh Pandya",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/b4dbe147-97ff-4014-99de-d578f98994ea.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=6756989",
+      "stats": {
+        "matches": 1,
+        "runs": 1,
+        "wickets": 0
+      }
+    },
+    {
+      "playerId": 791521,
+      "name": "Harshen Shah",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/89441f6a-84ec-4cb4-8ca8-8d128ce51800.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=791521",
+      "stats": {
+        "matches": 131,
+        "runs": 690,
+        "wickets": 3
+      }
+    },
+    {
+      "playerId": 4158825,
+      "name": "Jay Shah",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/6d0fe70f-f696-41c9-9ea5-b7df4586afad.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=4158825",
+      "stats": {
+        "matches": 17,
+        "runs": 38,
+        "wickets": 0
+      }
+    },
+    {
+      "playerId": 6002560,
+      "name": "Kapil Kanojia",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/f2eac9bd-d3e2-4625-81b7-79353012c07a.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=6002560",
+      "stats": {
+        "matches": 93,
+        "runs": 260,
+        "wickets": 22
+      }
+    },
+    {
+      "playerId": 2988490,
+      "name": "Kenny Christian",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/fb1e222d-876f-409c-a5ce-7609e905068b.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=2988490",
+      "stats": {
+        "matches": 203,
+        "runs": 1355,
+        "wickets": 216
+      }
+    },
+    {
+      "playerId": 2886785,
+      "name": "Pankaj Bhatt",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/488a99ed-35f8-478b-87f2-f15193843fa9.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=2886785",
+      "stats": {
+        "matches": 16,
+        "runs": 56,
+        "wickets": 0
+      }
+    },
+    {
+      "playerId": 6112383,
+      "name": "Prabhu Dhanabalan",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/d77cec69-ce13-43f7-b8e5-7fa4327c53e9.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=6112383",
+      "stats": {
+        "matches": 2,
+        "runs": 5,
+        "wickets": 0
+      }
+    },
+    {
+      "playerId": 2237678,
+      "name": "Prateek Gupta",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/fb26b104-e7db-48ab-ba51-569386671b5a.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=2237678",
+      "stats": {
+        "matches": 13,
+        "runs": 17,
+        "wickets": 5
+      }
+    },
+    {
+      "playerId": 2120460,
+      "name": "Rajneesh Kumar",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/db437b48-8a00-4d78-ac75-38f39c152a50.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=2120460",
+      "stats": {
+        "matches": 46,
+        "runs": 73,
+        "wickets": 16
+      }
+    },
+    {
+      "playerId": 6733994,
+      "name": "",
+      "imageUrl": null,
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=6733994",
+      "stats": {
+        "matches": 0,
+        "runs": 0,
+        "wickets": 0
+      }
+    },
+    {
+      "playerId": 767705,
+      "name": "Sandip Nandurkar",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/0cd79c90-7a41-4ba1-a12e-5a7d05630e7e.jpg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=767705",
+      "stats": {
+        "matches": 366,
+        "runs": 2928,
+        "wickets": 495
+      }
+    },
+    {
+      "playerId": 3286684,
+      "name": "SUMIT SHARMA",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/1d090d63-6b6c-4925-a35c-237f42257772.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=3286684",
+      "stats": {
+        "matches": 94,
+        "runs": 1462,
+        "wickets": 2
+      }
+    },
+    {
+      "playerId": 3383427,
+      "name": "Sushant Obeja",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/2c122f77-b08a-446b-b7a6-da96c9bd3825.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=3383427",
+      "stats": {
+        "matches": 42,
+        "runs": 719,
+        "wickets": 29
+      }
+    },
+    {
+      "playerId": 803483,
+      "name": "Vash Patel",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/404347cd-86dc-4f4b-89f5-59c074dd3a06.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=803483",
+      "stats": {
+        "matches": 95,
+        "runs": 357,
+        "wickets": 4
+      }
+    },
+    {
+      "playerId": 3325600,
+      "name": "Vihaan Nandurkar",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/fb4efdf6-156f-4d9c-aa2a-91dee202c1df.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=3325600",
+      "stats": {
+        "matches": 128,
+        "runs": 423,
+        "wickets": 122
+      }
+    },
+    {
+      "playerId": 5726261,
+      "name": "Vishalkumar Patel",
+      "imageUrl": "https://cricclubs.com/documentsRep/profilePics/30fc7098-b7d1-4e5c-9d84-770d882d37a7.jpeg",
+      "profileUrl": "https://cricclubs.com/viewPlayer.do?playerId=5726261",
+      "stats": {
+        "matches": 1,
+        "runs": 0,
+        "wickets": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NJ Mavericks Cricket Club — Where Passion Meets Performance. Founded March 2023 in New Jersey." />
+  <title>NJ Mavericks Cricket Club</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Variables ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:        #fdf8f0;
+      --cream-dark:   #f5ede0;
+      --white:        #ffffff;
+      --forest:       #1a3c2b;
+      --forest-mid:   #2d5a3f;
+      --forest-light: #3d7a55;
+      --gold:         #c8923a;
+      --gold-light:   #f5e6cc;
+      --gold-pale:    #fdf3e3;
+      --text:         #1c1c1a;
+      --text-mid:     #4a4a3a;
+      --text-muted:   #8a8070;
+      --border:       #e5ddd0;
+      --card-shadow:  0 4px 24px rgba(26,60,43,0.07), 0 1px 4px rgba(26,60,43,0.05);
+      --nav-h:        68px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ───────────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(20px, 5vw, 60px);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(253,248,240,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .nav-logo span {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--forest);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+
+    .nav-logo .sub {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .nav-links {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--forest); }
+
+    .nav-cta {
+      background: var(--forest);
+      color: var(--cream) !important;
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--forest-mid) !important; }
+
+    /* hamburger */
+    .nav-burger {
+      display: none;
+      margin-left: auto;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--forest);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      padding: 24px clamp(20px,5vw,60px) 32px;
+      z-index: 99;
+    }
+
+    .nav-mobile.open { display: block; }
+
+    .nav-mobile a {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Hero ──────────────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100svh;
+      padding-top: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding-left:  clamp(20px, 5vw, 60px);
+      padding-right: clamp(20px, 5vw, 60px);
+    }
+
+    /* subtle cricket-seam background circles */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 560px; height: 560px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(26,60,43,0.06);
+      pointer-events: none;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 440px; height: 440px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(26,60,43,0.08);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      line-height: 0.95;
+      color: var(--forest);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      margin-top: 24px;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      font-weight: 300;
+      color: var(--text-mid);
+      max-width: 480px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--forest);
+      color: var(--cream);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      padding: 14px 28px;
+      border-radius: 100px;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-mid);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--forest);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      padding: 14px 24px;
+      border-radius: 100px;
+      border: 1.5px solid var(--forest);
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    .hero-logo-wrap {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .hero-logo-wrap img {
+      width: clamp(180px, 22vw, 300px);
+      height: auto;
+      filter: drop-shadow(0 12px 40px rgba(26,60,43,0.18));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .hero-founded {
+      margin-top: 48px;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-founded::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.4;
+      animation: scrollBob 2s ease-in-out infinite;
+    }
+
+    .scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+
+    .scroll-hint svg { color: var(--forest); }
+
+    @keyframes scrollBob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── Section shared ────────────────────────────────────────────────────── */
+    section { padding: clamp(64px, 8vw, 120px) clamp(20px, 5vw, 60px); }
+
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* ── About ─────────────────────────────────────────────────────────────── */
+    #about {
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    #about .section-label { color: var(--gold); }
+    #about .section-label::before { background: var(--gold); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: start;
+    }
+
+    .about-heading {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+
+    .about-heading em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .about-body {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(253,248,240,0.78);
+      margin-bottom: 28px;
+    }
+
+    .about-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      border-bottom: 1px solid rgba(200,146,58,0.35);
+      padding-bottom: 2px;
+      transition: border-color 0.2s, gap 0.2s;
+    }
+
+    .about-link:hover {
+      border-color: var(--gold);
+      gap: 12px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .about-stat {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 28px 24px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .about-stat:hover { background: rgba(255,255,255,0.08); }
+
+    .about-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+
+    .about-stat-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(253,248,240,0.5);
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* ── Players ───────────────────────────────────────────────────────────── */
+    #players { background: var(--cream); }
+
+    .players-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .players-heading {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--forest);
+      line-height: 1.05;
+    }
+
+    .players-count {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── Player Card ───────────────────────────────────────────────────────── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(.16,1,.3,1),
+                  box-shadow 0.25s ease,
+                  border-color 0.25s ease;
+      opacity: 0;
+      transform: translateY(16px);
+      text-decoration: none;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.16,1,.3,1),
+                  box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-shadow);
+      border-color: var(--forest-light);
+    }
+
+    .card-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--cream-dark);
+      background: var(--gold-pale);
+      margin-bottom: 14px;
+      flex-shrink: 0;
+      transition: border-color 0.25s;
+      position: relative;
+    }
+
+    .card:hover .card-avatar { border-color: var(--gold); }
+
+    .card-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .card-avatar .initials {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--forest-light);
+      background: var(--gold-pale);
+    }
+
+    .card-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .card-id {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .card-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 16px;
+    }
+
+    .card-stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .card-stat + .card-stat {
+      border-left: 1px solid var(--border);
+    }
+
+    .card-stat-val {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--forest);
+      line-height: 1;
+    }
+
+    .card-stat-lbl {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── Footer ────────────────────────────────────────────────────────────── */
+    footer {
+      background: var(--forest);
+      color: rgba(253,248,240,0.65);
+      padding: clamp(40px,5vw,64px) clamp(20px,5vw,60px);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      opacity: 0.9;
+    }
+
+    .footer-brand-text strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.01em;
+    }
+
+    .footer-brand-text span {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(253,248,240,0.4);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(253,248,240,0.6);
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 32px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: rgba(253,248,240,0.35);
+    }
+
+    /* ── Responsive ────────────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-text { order: 2; }
+      .hero-logo-wrap { order: 1; margin: 0 auto; }
+
+      .hero-eyebrow { justify-content: center; }
+      .hero-actions { justify-content: center; }
+      .hero-founded { justify-content: center; }
+
+      .about-grid { grid-template-columns: 1fr; }
+
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-links { justify-content: flex-start; }
+
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .players-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .card { padding: 20px 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ── -->
+  <nav id="nav">
+    <a href="#hero" class="nav-logo" aria-label="NJ Mavericks home">
+      <img src="assets/logo.png" alt="NJ Mavericks logo" onerror="this.style.display='none'" />
+      <span>NJ Mavericks<em class="sub">Cricket Club</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#players">Players</a></li>
+      <li><a href="https://cricclubs.com/MillenniumTwenty20/viewTeam.do?teamId=377&clubId=21827" target="_blank" rel="noopener">CricClubs</a></li>
+      <li><a href="https://www.youtube.com/@NjMavericks" target="_blank" rel="noopener" class="nav-cta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.38 12.38 0 0 0-8.64 0A4.83 4.83 0 0 1 3.41 6.69 12.06 12.06 0 0 0 3 12a12.06 12.06 0 0 0 .41 5.31 4.83 4.83 0 0 1 3.77 2.75 12.38 12.38 0 0 0 8.64 0 4.83 4.83 0 0 1 3.77-2.75A12.06 12.06 0 0 0 21 12a12.06 12.06 0 0 0-.41-5.31ZM10 15V9l5 3Z"/></svg>
+        Watch Us
+      </a></li>
+    </ul>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="nav-mobile" id="mobileMenu">
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#players" onclick="closeMobile()">Players</a>
+    <a href="https://cricclubs.com/MillenniumTwenty20/viewTeam.do?teamId=377&clubId=21827" target="_blank" rel="noopener">CricClubs ↗</a>
+    <a href="https://www.youtube.com/@NjMavericks" target="_blank" rel="noopener">YouTube ↗</a>
+  </div>
+
+  <!-- ── Hero ── -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Est. March 2023 · New Jersey</p>
+        <h1 class="hero-h1">NJ<br><em>Mavericks</em><br>Cricket Club</h1>
+        <p class="hero-subtitle">Where passion meets performance. A premier hub for cricketing talent and community spirit in New Jersey.</p>
+        <div class="hero-actions">
+          <a href="#players" class="btn-primary">
+            Meet the Players
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#about" class="btn-secondary">Our Story</a>
+        </div>
+        <p class="hero-founded">Founded March 2023</p>
+      </div>
+      <div class="hero-logo-wrap">
+        <img src="assets/logo.png" alt="NJ Mavericks Cricket Club" onerror="this.style.display='none'" />
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div>
+          <p class="section-label">About Us</p>
+          <h2 class="about-heading">Where <em>Passion</em> Meets Performance</h2>
+          <p class="about-body">Founded in March 2023, the NJ Mavericks Cricket Club has rapidly emerged as a premier hub for cricketing talent and community spirit. We are more than just a team — we are a dedicated collective of athletes and enthusiasts committed to advancing the sport within our region.</p>
+          <p class="about-body">Our mission is to showcase the grit, strategy, and sheer joy of cricket. From high-octane match highlights and rigorous training regimens to exclusive behind-the-scenes content, we provide an all-access pass to the world of the Mavericks.</p>
+          <a href="https://www.youtube.com/@NjMavericks" target="_blank" rel="noopener" class="about-link">
+            Watch us on YouTube
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="about-stats">
+          <div class="about-stat">
+            <span class="about-stat-num">25</span>
+            <span class="about-stat-label">Players</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">2023</span>
+            <span class="about-stat-label">Founded</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">9.5K+</span>
+            <span class="about-stat-label">Career Runs</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">1,016</span>
+            <span class="about-stat-label">Wickets Taken</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Players ── -->
+  <section id="players">
+    <div class="section-inner">
+      <p class="section-label">The Roster</p>
+      <div class="players-header">
+        <h2 class="players-heading">Meet the<br>Mavericks</h2>
+        <span class="players-count" id="playerCount">25 Players</span>
+      </div>
+      <div class="players-grid" id="playersGrid">
+        <!-- cards rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="NJ Mavericks" onerror="this.style.display='none'" />
+        <div class="footer-brand-text">
+          <strong>NJ Mavericks Cricket Club</strong>
+          <span>New Jersey · Est. 2023</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@NjMavericks" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.38 12.38 0 0 0-8.64 0A4.83 4.83 0 0 1 3.41 6.69 12.06 12.06 0 0 0 3 12a12.06 12.06 0 0 0 .41 5.31 4.83 4.83 0 0 1 3.77 2.75 12.38 12.38 0 0 0 8.64 0 4.83 4.83 0 0 1 3.77-2.75A12.06 12.06 0 0 0 21 12a12.06 12.06 0 0 0-.41-5.31ZM10 15V9l5 3Z"/></svg>
+          YouTube
+        </a>
+        <a href="https://cricclubs.com/MillenniumTwenty20/viewTeam.do?teamId=377&clubId=21827" target="_blank" rel="noopener">CricClubs Profile</a>
+        <a href="#about">About</a>
+        <a href="#players">Players</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 NJ Mavericks Cricket Club. All rights reserved.</p>
+      <p>Stats sourced from CricClubs · Updated May 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    // ── Inline player data (fallback for file:// protocol) ──────────────────
+    const PLAYERS = [{"playerId":4898744,"name":"Adit Kansara","imageUrl":"https://cricclubs.com/documentsRep/profilePics/e8791c24-f508-4da0-b70c-5d078dd0d157.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=4898744","stats":{"matches":42,"runs":496,"wickets":0}},{"playerId":3320957,"name":"Akhil Kumar Dundigalla","imageUrl":"https://cricclubs.com/documentsRep/profilePics/4a2b9d8d-1b86-49e6-bf9c-c0eda624bf75.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=3320957","stats":{"matches":2,"runs":2,"wickets":0}},{"playerId":2233378,"name":"Amit Mangroliya","imageUrl":"https://cricclubs.com/documentsRep/profilePics/11a17b02-8601-40e7-93a0-b059e28a8d6d.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=2233378","stats":{"matches":5,"runs":15,"wickets":6}},{"playerId":4977415,"name":"Bhavik Raithatha","imageUrl":"https://cricclubs.com/documentsRep/profilePics/18b0fb3c-5a74-4468-a4d4-37e0e84f19f9.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=4977415","stats":{"matches":18,"runs":134,"wickets":24}},{"playerId":2837898,"name":"Chitrang Jani","imageUrl":"https://cricclubs.com/documentsRep/profilePics/393d905f-5b1a-4bdc-b820-8f0a9391d135.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=2837898","stats":{"matches":46,"runs":211,"wickets":0}},{"playerId":6736106,"name":"Darshit Mangroliya","imageUrl":"https://cricclubs.com/documentsRep/profilePics/edbac40d-dc97-40b0-b53c-6dad831f63e9.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=6736106","stats":{"matches":2,"runs":0,"wickets":3}},{"playerId":10270,"name":"Dhruvin Patel","imageUrl":"https://cricclubs.com/documentsRep/profilePics/d531056c-07ac-4786-9af6-18fb08eea2b3.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=10270","stats":{"matches":19,"runs":67,"wickets":12}},{"playerId":4557259,"name":"Dipen Patel","imageUrl":"https://cricclubs.com/documentsRep/profilePics/dca85f38-21b7-4d10-ab4b-c17f6c6ef825.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=4557259","stats":{"matches":40,"runs":154,"wickets":38}},{"playerId":5012051,"name":"Divyesh Patel","imageUrl":"https://cricclubs.com/documentsRep/profilePics/52e30e3b-67fb-4701-a934-51f0e4913821.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=5012051","stats":{"matches":20,"runs":128,"wickets":19}},{"playerId":6756989,"name":"Harsh Pandya","imageUrl":"https://cricclubs.com/documentsRep/profilePics/b4dbe147-97ff-4014-99de-d578f98994ea.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=6756989","stats":{"matches":1,"runs":1,"wickets":0}},{"playerId":791521,"name":"Harshen Shah","imageUrl":"https://cricclubs.com/documentsRep/profilePics/89441f6a-84ec-4cb4-8ca8-8d128ce51800.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=791521","stats":{"matches":131,"runs":690,"wickets":3}},{"playerId":4158825,"name":"Jay Shah","imageUrl":"https://cricclubs.com/documentsRep/profilePics/6d0fe70f-f696-41c9-9ea5-b7df4586afad.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=4158825","stats":{"matches":17,"runs":38,"wickets":0}},{"playerId":6002560,"name":"Kapil Kanojia","imageUrl":"https://cricclubs.com/documentsRep/profilePics/f2eac9bd-d3e2-4625-81b7-79353012c07a.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=6002560","stats":{"matches":93,"runs":260,"wickets":22}},{"playerId":2988490,"name":"Kenny Christian","imageUrl":"https://cricclubs.com/documentsRep/profilePics/fb1e222d-876f-409c-a5ce-7609e905068b.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=2988490","stats":{"matches":203,"runs":1355,"wickets":216}},{"playerId":2886785,"name":"Pankaj Bhatt","imageUrl":"https://cricclubs.com/documentsRep/profilePics/488a99ed-35f8-478b-87f2-f15193843fa9.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=2886785","stats":{"matches":16,"runs":56,"wickets":0}},{"playerId":6112383,"name":"Prabhu Dhanabalan","imageUrl":"https://cricclubs.com/documentsRep/profilePics/d77cec69-ce13-43f7-b8e5-7fa4327c53e9.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=6112383","stats":{"matches":2,"runs":5,"wickets":0}},{"playerId":2237678,"name":"Prateek Gupta","imageUrl":"https://cricclubs.com/documentsRep/profilePics/fb26b104-e7db-48ab-ba51-569386671b5a.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=2237678","stats":{"matches":13,"runs":17,"wickets":5}},{"playerId":2120460,"name":"Rajneesh Kumar","imageUrl":"https://cricclubs.com/documentsRep/profilePics/db437b48-8a00-4d78-ac75-38f39c152a50.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=2120460","stats":{"matches":46,"runs":73,"wickets":16}},{"playerId":6733994,"name":"Rakesh Reddy","imageUrl":null,"profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=6733994","stats":{"matches":0,"runs":0,"wickets":0}},{"playerId":767705,"name":"Sandip Nandurkar","imageUrl":"https://cricclubs.com/documentsRep/profilePics/0cd79c90-7a41-4ba1-a12e-5a7d05630e7e.jpg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=767705","stats":{"matches":366,"runs":2928,"wickets":495}},{"playerId":3286684,"name":"Sumit Sharma","imageUrl":"https://cricclubs.com/documentsRep/profilePics/1d090d63-6b6c-4925-a35c-237f42257772.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=3286684","stats":{"matches":94,"runs":1462,"wickets":2}},{"playerId":3383427,"name":"Sushant Obeja","imageUrl":"https://cricclubs.com/documentsRep/profilePics/2c122f77-b08a-446b-b7a6-da96c9bd3825.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=3383427","stats":{"matches":42,"runs":719,"wickets":29}},{"playerId":803483,"name":"Vash Patel","imageUrl":"https://cricclubs.com/documentsRep/profilePics/404347cd-86dc-4f4b-89f5-59c074dd3a06.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=803483","stats":{"matches":95,"runs":357,"wickets":4}},{"playerId":3325600,"name":"Vihaan Nandurkar","imageUrl":"https://cricclubs.com/documentsRep/profilePics/fb4efdf6-156f-4d9c-aa2a-91dee202c1df.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=3325600","stats":{"matches":128,"runs":423,"wickets":122}},{"playerId":5726261,"name":"Vishalkumar Patel","imageUrl":"https://cricclubs.com/documentsRep/profilePics/30fc7098-b7d1-4e5c-9d84-770d882d37a7.jpeg","profileUrl":"https://cricclubs.com/viewPlayer.do?playerId=5726261","stats":{"matches":1,"runs":0,"wickets":0}}];
+
+    // ── Load players (fetch when served, fallback when local) ──────────────
+    async function loadPlayers() {
+      try {
+        const res = await fetch('data/players.json');
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        return data.players;
+      } catch {
+        return PLAYERS;
+      }
+    }
+
+    // ── Render a single player card ────────────────────────────────────────
+    function initials(name) {
+      return (name || '?').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    }
+
+    function renderCard(player, index) {
+      const { playerId, name, imageUrl, profileUrl, stats } = player;
+      const card = document.createElement('a');
+      card.className = 'card';
+      card.href = profileUrl || '#';
+      card.target = '_blank';
+      card.rel = 'noopener';
+      card.setAttribute('aria-label', `${name || 'Player'} — ${stats.matches} matches`);
+      card.style.transitionDelay = `${Math.min(index * 40, 600)}ms`;
+
+      card.innerHTML = `
+        <div class="card-avatar">
+          ${imageUrl
+            ? `<img src="${imageUrl}" alt="${name}" loading="lazy"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+            : ''}
+          <div class="initials" style="display:${imageUrl ? 'none' : 'flex'}">${initials(name)}</div>
+        </div>
+        <p class="card-name">${name || 'Unknown Player'}</p>
+        <p class="card-id">CC · ${playerId}</p>
+        <div class="card-divider"></div>
+        <div class="card-stats">
+          <div class="card-stat">
+            <span class="card-stat-val">${stats.matches}</span>
+            <span class="card-stat-lbl">Matches</span>
+          </div>
+          <div class="card-stat">
+            <span class="card-stat-val">${stats.runs}</span>
+            <span class="card-stat-lbl">Runs</span>
+          </div>
+          <div class="card-stat">
+            <span class="card-stat-val">${stats.wickets}</span>
+            <span class="card-stat-lbl">Wickets</span>
+          </div>
+        </div>
+      `;
+      return card;
+    }
+
+    // ── Intersection Observer for card reveal ──────────────────────────────
+    function observeCards() {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.card').forEach(c => io.observe(c));
+    }
+
+    // ── Nav scroll behaviour ───────────────────────────────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // ── Mobile menu ────────────────────────────────────────────────────────
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    function closeMobile() {
+      burger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    }
+
+    // ── Init ───────────────────────────────────────────────────────────────
+    (async () => {
+      const players = await loadPlayers();
+      const grid = document.getElementById('playersGrid');
+      document.getElementById('playerCount').textContent = `${players.length} Players`;
+      players.forEach((p, i) => grid.appendChild(renderCard(p, i)));
+      observeCards();
+    })();
+  </script>
+</body>
+</html>
